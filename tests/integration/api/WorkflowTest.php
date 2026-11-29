@@ -63,9 +63,7 @@ class WorkflowTest extends DocketTestCase
         $held = $this->app()->getContainer()->make(\Illuminate\Contracts\Cache\Repository::class)->getStore()->lock("ernestdefoe-docket.report.$id", 30);
         $this->assertTrue($held->get());
 
-        $response = $this->updateReport($id, self::MOD, [], $this->assignee($id, self::MOD));
-        $this->assertSame(422, $response->getStatusCode());
-        $this->assertStringContainsString('ernestdefoe-docket.api.busy', (string) $response->getBody());
+        $this->assertRefusedWith($this->updateReport($id, self::MOD, [], $this->assignee($id, self::MOD)), 'busy');
         $this->assertNull($this->row($id)->assignee_id);
 
         $held->release();

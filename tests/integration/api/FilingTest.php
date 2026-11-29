@@ -147,9 +147,7 @@ class FilingTest extends DocketTestCase
         $this->flag(1, self::OTHER);
         $this->assertSame(2, $this->database()->table('docket_reports')->where('post_id', 1)->count());
 
-        $response = $this->updateReport($id, self::MOD, ['status' => 'open']);
-        $this->assertSame(422, $response->getStatusCode());
-        $this->assertStringContainsString('reopen_active', (string) $response->getBody());
+        $this->assertRefusedWith($this->updateReport($id, self::MOD, ['status' => 'open']), 'reopen_active');
     }
 
     #[Test]

@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Psr\Http\Message\ResponseInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * A forum with three tags and these people:
@@ -152,6 +153,20 @@ abstract class DocketTestCase extends TestCase
     protected function json(ResponseInterface $response): array
     {
         return json_decode((string) $response->getBody(), true) ?? [];
+    }
+
+    /**
+     * A 422 carrying Docket's message for this key. Compared with the
+     * translator's own output: Flarum 2.0's test forum answers with the bare
+     * key, 2.1 with the English text.
+     */
+    protected function assertRefusedWith(ResponseInterface $response, string $key): void
+    {
+        $this->assertSame(422, $response->getStatusCode(), (string) $response->getBody());
+        $this->assertSame(
+            $this->app()->getContainer()->make(TranslatorInterface::class)->trans("ernestdefoe-docket.api.$key"),
+            $this->json($response)['errors'][0]['detail'] ?? null
+        );
     }
 
     /**
