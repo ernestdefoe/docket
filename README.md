@@ -72,7 +72,10 @@ The people who reported a post see only their own report: its status, and the ou
 ```bash
 composer require ernestdefoe/docket
 php flarum extension:enable ernestdefoe-docket
+php flarum cache:clear
 ```
+
+Enabling runs Docket's migrations; you can enable it in the admin panel instead of with the command.
 
 Flags raised before Docket was installed, or while it was disabled, are filed when Docket is enabled, in a queued job.
 
