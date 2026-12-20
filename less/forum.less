@@ -415,7 +415,7 @@
   padding: 8px;
 }
 .DocketHistory > .Button--link {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 .DocketHistory-empty {
   color: var(--muted-color);
@@ -588,4 +588,9 @@
   margin-top: 2px;
   font-size: 12px;
   color: var(--muted-color);
+}
+
+// Right-to-left: the back arrow points the reading direction.
+.DocketReport-toolbar:dir(rtl) .fa-arrow-left {
+  transform: scaleX(-1);
 }
